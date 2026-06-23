@@ -1,0 +1,47 @@
+# This is the agent description file that can be used to select the agent parameters.
+# parameters can be turned off -> false or on -> true. Specific positions for agent sensors can be selected here.
+Name: Agent Description File
+Controller: #Select the controller for testing true -> for selection, false -> no selection
+  TCP: true
+  Learning_by_cheating: false
+  Own_controller: false #for testing your own controller, place the code in the skeleton (refer github readme), weights in the trained_models folder
+Sensors:
+      # 【修改 1】：完全对齐 TCP 的主前向 RGB 相机参数 (900x256, fov 100)
+      rgb_camera_center: [x:-1.5, y:0.0, z:2.0, roll:0.0, pitch:0.0, yaw:0.0, width:900, height:256, fov:100, id:rgb]
+
+      # 【修改 2】：新增 TCP 必须的鸟瞰图 (BEV) 相机 (512x512, z=50)
+      rgb_camera_bev: [x:0.0, y:0.0, z:50.0, roll:0.0, pitch:-90.0, yaw:0.0, width:512, height:512, fov:50.0, id:bev]
+
+      # 【修改 3】：关掉 TCP 不需要的所有额外摄像头（释放显存！）
+      rgb_camera_left: false
+      rgb_camera_right: false
+      rgb_camera_rear: false
+
+      # 以下雷达和激光雷达保持关闭
+      radar: false
+      lidar: false
+
+      # 把 imu 和 gnss 的 x 和 z 改为 0.7 和 1.60
+      imu: [x:0.7, y:0.0, z:1.60, roll:0.0, pitch:0.0, yaw:0.0, sensor_tick:0.05, id:imu]
+      gnss: [x:0.7, y:0.0, z:1.60, roll:0.0, pitch:0.0, yaw:0.0, sensor_tick:0.01, id:gps]
+      speedometer: [reading_frequency:20, id:speed]
+
+      segmentation_camera: false
+      collision_detector: false
+      obstacle_detector: false
+Data Recorder: # Select the sensor data to be recorded. true -> record sensors, false -> no recording
+      rgb_camera_center: true
+      rgb_camera_left: true
+      rgb_camera_right: true
+      rgb_camera_rear: false
+      radar: false
+      lidar: false
+      imu: false
+      gnss: false
+      segmentation_camera: false
+      speedometer: false
+      #collision_detector: false
+      #obstacle_detector: false
+Record Location: false #false -> default location "/project_path/data/recorded"  true -> "/project_path/path_to_store/"
+Record Frequency: 20 #frequency at which the infractions need to be recorded. 20HZ is the default
+Display: true # true -> display turned on, false -> headless mode
